@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{3D8DE228-481B-46EF-8A05-814D3B1685E4}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="EmissaoNF.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="TestEmissaoNotaFiscal.dproj">
+            <Dependencies>EmissaoNF.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="EmissaoNF">
+        <MSBuild Projects="EmissaoNF.dproj"/>
+    </Target>
+    <Target Name="EmissaoNF:Clean">
+        <MSBuild Projects="EmissaoNF.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="EmissaoNF:Make">
+        <MSBuild Projects="EmissaoNF.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="TestEmissaoNotaFiscal" DependsOnTargets="EmissaoNF">
+        <MSBuild Projects="TestEmissaoNotaFiscal.dproj"/>
+    </Target>
+    <Target Name="TestEmissaoNotaFiscal:Clean" DependsOnTargets="EmissaoNF:Clean">
+        <MSBuild Projects="TestEmissaoNotaFiscal.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="TestEmissaoNotaFiscal:Make" DependsOnTargets="EmissaoNF:Make">
+        <MSBuild Projects="TestEmissaoNotaFiscal.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="EmissaoNF;TestEmissaoNotaFiscal"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="EmissaoNF:Clean;TestEmissaoNotaFiscal:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="EmissaoNF:Make;TestEmissaoNotaFiscal:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

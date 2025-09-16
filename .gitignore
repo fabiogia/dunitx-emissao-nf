@@ -1,0 +1,57 @@
+# Compilados e binários
+*.exe
+*.dll
+*.bpl
+*.dcp
+*.so
+*.dcu
+*.dcpil
+*.drc
+*.map
+*.tds
+*.apk
+*.ipa
+*.dylib
+
+# Diretórios de build
+__history/
+__recovery/
+__debug/
+Win32/
+Win64/
+OSX32/
+OSX64/
+Android/
+iOSDevice32/
+iOSDevice64/
+iOSSimulator/
+
+# Arquivos temporários do Delphi
+*.~*
+*.local
+*.identcache
+*.projdata
+*.tvsconfig
+*.dsk
+*.bak
+*.cfg
+*.hpp
+
+# Logs e caches
+*.log
+*.tmp
+*.rs~
+
+# Arquivos específicos do RAD Studio
+*.groupproj.local
+*.groupproj.cache
+*.groupproj.stat
+*.stat
+*.otares
+
+# Outros
+*.cache
+*.obj
+*.pch
+*.res
+
